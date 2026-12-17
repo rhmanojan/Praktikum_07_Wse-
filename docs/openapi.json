@@ -1,0 +1,339 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Katalog Kampus REST - Praktikum 07",
+    "version": "1.0.0",
+    "description": "REST dan frontend satu origin. GraphQL didokumentasikan di /graphql-schema dan README."
+  },
+  "servers": [
+    {
+      "url": "https://localhost:3543"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Buku": {
+        "type": "object",
+        "required": [
+          "id",
+          "judul",
+          "tersedia"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "judul": {
+            "type": "string"
+          },
+          "tersedia": {
+            "type": "boolean"
+          }
+        }
+      },
+      "BukuInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "judul",
+          "tersedia"
+        ],
+        "properties": {
+          "judul": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "tersedia": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Status server",
+        "responses": {
+          "200": {
+            "description": "Sehat"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Login username/password",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "password"
+                ],
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Bearer token"
+          },
+          "401": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          },
+          "429": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Logout",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Sesi berakhir"
+          },
+          "401": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          }
+        }
+      }
+    },
+    "/api/buku": {
+      "get": {
+        "summary": "Daftar buku reader/admin",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar buku"
+          },
+          "400": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          },
+          "401": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          }
+        }
+      },
+      "post": {
+        "summary": "Tambah buku admin",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "judul",
+                  "tersedia"
+                ],
+                "properties": {
+                  "judul": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "tersedia": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Buku ditambah + Location"
+          },
+          "400": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          },
+          "401": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          },
+          "403": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          },
+          "415": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          }
+        }
+      }
+    },
+    "/api/buku/{id}": {
+      "get": {
+        "summary": "Detail buku",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detail buku"
+          },
+          "400": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          },
+          "401": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          },
+          "404": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          }
+        }
+      },
+      "put": {
+        "summary": "Ubah buku admin",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "judul",
+                  "tersedia"
+                ],
+                "properties": {
+                  "judul": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "tersedia": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Diperbarui"
+          },
+          "400": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          },
+          "401": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          },
+          "403": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          },
+          "404": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          }
+        }
+      },
+      "delete": {
+        "summary": "Hapus buku admin",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Dihapus"
+          },
+          "401": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          },
+          "403": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          },
+          "404": {
+            "description": "Respons kesalahan terstruktur (success: false)."
+          }
+        }
+      }
+    }
+  }
+}

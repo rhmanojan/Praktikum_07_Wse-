@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WSE07 | Katalog Kampus</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="wrap">
+    <header><h1>Katalog Perpustakaan Kampus</h1><p>Integrasi REST dan GraphQL · Praktikum 07</p></header>
+    <section class="panel">
+      <h2>1. Login akun latihan</h2>
+      <label>Pengguna <select id="username"><option value="pembaca">pembaca</option><option value="admin">admin</option></select></label>
+      <label>Password <input id="password" type="password" autocomplete="off" placeholder="Isi password .env"></label>
+      <button id="login">Login</button> <button id="logout" disabled>Logout</button>
+      <p id="account">Belum login</p>
+    </section>
+    <section class="panel">
+      <h2>2. Baca data dari backend</h2>
+      <label>Mode API <select id="mode"><option value="rest">REST</option><option value="graphql">GraphQL</option></select></label>
+      <label>Pencarian judul <input id="search" maxlength="80" placeholder="Contoh: Kotlin"></label>
+      <button id="load" disabled>Muat katalog</button>
+      <p id="status" role="status">Login untuk memulai.</p>
+      <ul id="books"></ul>
+    </section>
+    <section class="panel" id="adminPanel" hidden>
+      <h2>3. Tambah buku (admin)</h2>
+      <label>Judul <input id="judul" maxlength="120"></label>
+      <label><input type="checkbox" id="tersedia" checked> Tersedia</label>
+      <button id="add">Tambah buku</button>
+    </section>
+    <footer>Latihan lokal. Token disimpan di memori tab, bukan localStorage.</footer>
+  </main>
+</body>
+</html>
